@@ -185,6 +185,9 @@ nav.show{opacity:1;visibility:visible;transform:none}
 <img id="big" alt=""><button class="n" aria-label="Próxima">›</button>
 </div>
 <script>
+try{if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+const toTop=()=>scrollTo({top:0,left:0,behavior:'instant'});
+toTop();addEventListener('load',toTop);addEventListener('pageshow',toTop);
 const IMGS=["fotos/1.jpg", "fotos/2.jpg", "fotos/3.jpg", "fotos/4.jpg", "fotos/5.jpg", "fotos/6.jpg", "fotos/7.jpg", "fotos/8.jpg", "fotos/9.jpg"];const COVER="fotos/capa.jpg";
 const order=[0,4,2,6,1,7,5,3,8];
 document.getElementById('hero').src=IMGS[0];
