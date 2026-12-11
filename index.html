@@ -134,6 +134,8 @@ h1,h2,p{overflow-wrap:anywhere}
 .beat{animation:beat 1.3s ease-in-out infinite}
 @keyframes beat{50%{transform:scale(1.05)}}
 @media(prefers-reduced-motion:reduce){.beat{animation:none}}
+nav{opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .5s,transform .5s,visibility .5s}
+nav.show{opacity:1;visibility:visible;transform:none}
 </style>
 </head>
 <body>
@@ -240,6 +242,7 @@ seams.push(el('polygon',{points:ps,fill:'none',stroke:'#12060b','stroke-width':3
 shards.push({g,cx,cy,dx:(cx-100)*1.1,dy:(cy-85)*1.1+25,r:ROT[i]})}
 const cl=(v,a,b)=>Math.min(b,Math.max(a,v));
 const msec=document.getElementById('mend'),hint=document.getElementById('hint'),te=document.getElementById('te');
+const navEl=document.querySelector('nav');
 function mend(){const tot=msec.offsetHeight-innerHeight,p=cl(-msec.getBoundingClientRect().top/tot,0,1),
 x=cl(p/.75,0,1),m=x*x*(3-2*x),k=1-m;
 shards.forEach(s=>s.g.setAttribute('transform','translate('+s.dx*k+' '+s.dy*k+') rotate('+s.r*k+' '+s.cx+' '+s.cy+')'));
@@ -247,7 +250,7 @@ seams.forEach(s=>s.style.opacity=Math.max(0,1-m*1.15));
 hs.style.filter='drop-shadow(0 0 '+(6+m*26)+'px rgba(255,77,148,'+(.15+m*.65)+'))';
 hint.style.opacity=cl(1-p*8,0,1);
 const tv=cl((p-.78)/.15,0,1);te.style.opacity=tv;te.style.transform='translateY('+(1-tv)*14+'px)';
-hs.classList.toggle('beat',p>=.97)}
+hs.classList.toggle('beat',p>=.97);navEl.classList.toggle('show',p>=.999)}
 let tk=false;const sch=()=>{if(!tk){tk=true;requestAnimationFrame(()=>{tk=false;mend()})}};
 addEventListener('scroll',sch,{passive:true});addEventListener('resize',sch);mend();
 const rain=document.getElementById('rain');
